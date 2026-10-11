@@ -1,20 +1,11 @@
 import './about.css'
-// The trait icons come from lucide-react (https://lucide.dev), an open-source
-// SVG icon library installed with npm.
-import { Coffee, Footprints, Gamepad2, HeartPulse } from 'lucide-react'
 import SectionHeading from '../../components/SectionHeading/sectionHeading'
 import TraitCard from '../../components/TraitCard/traitCard'
+import { TRAITS } from './traits'
 // avatar.png comes from avatar.jpg: it was cropped to the character, and the
 // checkerboard background (flood fill from the edges) and the light outline
 // pixels were removed.
 import avatar from '../../assets/avatar.png'
-
-const TRAITS = [
-  { icon: Gamepad2, title: 'Gaming' },
-  { icon: Coffee, title: 'Coffee' },
-  { icon: Footprints, title: 'Running' },
-  { icon: HeartPulse, title: 'Healthy Lifestyle' },
-]
 
 function About() {
   return (
@@ -38,11 +29,13 @@ function About() {
       </div>
 
       <section className="aboutTraits" aria-labelledby="traits-heading">
-        <SectionHeading id="traits-heading">Traits</SectionHeading>
+        <SectionHeading id="traits-heading" accent>
+          Traits
+        </SectionHeading>
         <ul className="aboutTraitsList">
-          {TRAITS.map(({ icon, title }) => (
+          {TRAITS.map(({ icon, title, description }) => (
             <li key={title}>
-              <TraitCard icon={icon} title={title} />
+              <TraitCard icon={icon} title={title} description={description} />
             </li>
           ))}
         </ul>
