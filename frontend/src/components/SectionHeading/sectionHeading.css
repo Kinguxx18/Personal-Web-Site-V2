@@ -6,3 +6,18 @@
   text-transform: uppercase;
   color: #a9a5b5;
 }
+
+/* Small gradient line before the heading text. */
+.sectionHeadingAccent {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sectionHeadingAccent::before {
+  content: '';
+  width: 1.5rem;
+  height: 0.125rem;
+  border-radius: 0.0625rem;
+  background: var(--gradient-accent);
+}

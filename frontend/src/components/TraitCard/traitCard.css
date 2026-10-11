@@ -1,29 +1,62 @@
 .traitCard {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
   gap: 0.75rem;
   height: 100%;
   box-sizing: border-box;
-  padding: 1.25rem 1rem;
+  padding: 1.5rem;
 
-  border: 0.0625rem solid rgba(130, 120, 170, 0.18);
-  border-radius: 0.75rem;
+  border: 0.0625rem solid rgba(111, 147, 255, 0.25);
+  border-radius: 0.875rem;
 
-  background: rgba(15, 15, 23, 0.6);
+  background: rgba(10, 13, 28, 0.85);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Blue highlight on the hovered card; skipped on touch devices. */
+@media (hover: hover) {
+  .traitCard:hover {
+    border-color: rgba(111, 147, 255, 0.7);
+    box-shadow:
+      0 0 1.25rem rgba(61, 107, 255, 0.25),
+      inset 0 0 1.5rem rgba(61, 107, 255, 0.08);
+  }
+}
+
+.traitCardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
 }
 
 .traitCardIcon {
-  width: 2rem;
-  height: 2rem;
+  width: 1.75rem;
+  height: 1.75rem;
   color: var(--color-blue-soft);
 }
 
+.traitCardChevron {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-blue-soft);
+  opacity: 0.7;
+}
+
 .traitCardTitle {
-  text-align: center;
-  font-size: 0.9rem;
+  margin: 0;
+
+  font-size: 1.05rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  color: #e5e1f0;
+  color: #ffffff;
+}
+
+.traitCardDescription {
+  margin: 0;
+
+  font-size: 0.9rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  color: #9db2d6;
 }
