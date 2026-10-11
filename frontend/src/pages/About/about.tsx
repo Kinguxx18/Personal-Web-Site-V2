@@ -1,9 +1,12 @@
 import './about.css'
+// The trait icons come from lucide-react (https://lucide.dev), an open-source
+// SVG icon library installed with npm.
 import { Coffee, Footprints, Gamepad2, HeartPulse } from 'lucide-react'
 import SectionHeading from '../../components/SectionHeading/sectionHeading'
 import TraitCard from '../../components/TraitCard/traitCard'
-// avatar.png viene de avatar.jpg: se recortó al personaje y se quitó el fondo
-// de tablero (flood fill desde los bordes) y los píxeles claros del contorno.
+// avatar.png comes from avatar.jpg: it was cropped to the character, and the
+// checkerboard background (flood fill from the edges) and the light outline
+// pixels were removed.
 import avatar from '../../assets/avatar.png'
 
 const TRAITS = [

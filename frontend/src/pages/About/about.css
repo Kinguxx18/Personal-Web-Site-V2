@@ -47,14 +47,14 @@
   height: 18rem;
   width: auto;
 
-  /* Mantiene los píxeles nítidos al escalar el pixel art */
+  /* Keeps the pixels sharp when scaling the pixel art */
   image-rendering: pixelated;
 
-  /* Aura: dos drop-shadow apilados. A diferencia de box-shadow, drop-shadow
-     sigue el contorno del PNG transparente, así el brillo rodea al personaje
-     y no a un rectángulo.
-     1) azul (--color-blue), cerca y más intenso: borde de luz.
-     2) morado (--color-purple), más difuso: halo exterior. */
+  /* Aura: two stacked drop-shadows. Unlike box-shadow, drop-shadow follows
+     the outline of the transparent PNG, so the glow surrounds the character
+     and not a rectangle.
+     1) blue (--color-blue), close and stronger: edge light.
+     2) purple (--color-purple), more diffuse: outer halo. */
   filter: drop-shadow(0 0 0.75rem rgba(61, 107, 255, 0.7))
     drop-shadow(0 0 2rem rgba(143, 77, 255, 0.55));
 }
