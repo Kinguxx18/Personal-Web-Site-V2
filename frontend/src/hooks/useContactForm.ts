@@ -1,0 +1,63 @@
+import { useState, type FormEvent } from 'react'
+import { validateContact, type ContactErrors } from '../../shared/contact.ts'
+import { ContactError, sendContact } from '../services/contactService.ts'
+
+export type ContactValues = {
+  name: string
+  email: string
+  subject: string
+  message: string
+}
+
+export type ContactStatus = 'idle' | 'sending' | 'sent' | 'error'
+
+const EMPTY_VALUES: ContactValues = { name: '', email: '', subject: '', message: '' }
+const GENERIC_ERROR = "Couldn't send your message. Please try again later."
+
+export function useContactForm() {
+  const [values, setValues] = useState<ContactValues>(EMPTY_VALUES)
+  const [errors, setErrors] = useState<ContactErrors>({})
+  const [status, setStatus] = useState<ContactStatus>('idle')
+  const [formError, setFormError] = useState('')
+  const [token, setToken] = useState('')
+
+  function setField(field: keyof ContactValues, value: string) {
+    setValues((current) => ({ ...current, [field]: value }))
+    setErrors((current) => ({ ...current, [field]: undefined }))
+  }
+
+  function updateToken(next: string) {
+    setToken(next)
+    if (next) setErrors((current) => ({ ...current, recaptchaToken: undefined }))
+  }
+
+  async function submit(event: FormEvent<HTMLFormElement>): Promise<boolean> {
+    event.preventDefault()
+    if (status === 'sending') return false
+
+    const result = validateContact({ ...values, recaptchaToken: token })
+    if (!result.ok) {
+      setErrors(result.errors)
+      return false
+    }
+
+    setErrors({})
+    setFormError('')
+    setStatus('sending')
+
+    try {
+      await sendContact(result.value)
+      setValues(EMPTY_VALUES)
+      setStatus('sent')
+    } catch (error) {
+      setFormError(error instanceof ContactError ? error.message : GENERIC_ERROR)
+      setStatus('error')
+    } finally {
+      setToken('')
+    }
+
+    return true
+  }
+
+  return { values, errors, status, formError, setField, setToken: updateToken, submit }
+}
