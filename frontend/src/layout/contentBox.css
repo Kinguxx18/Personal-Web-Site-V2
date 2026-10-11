@@ -1,0 +1,25 @@
+.contentBox {
+  width: min(100%, 68.75rem);
+  flex: 1;
+  margin: 1.25rem auto 0;
+  padding: 2.5rem;
+
+  border: 0.0625rem solid rgba(130, 120, 170, 0.18);
+  border-radius: 1rem;
+
+  background: rgba(15, 15, 23, 0.88);
+}
+
+@media (max-width: 48rem) {
+  .contentBox {
+    padding: 1.5rem 1rem;
+  }
+}
+
+.contentBox h1 {
+  margin: 0 0 1.875rem;
+
+  text-align: center;
+  font-size: 2rem;
+  color: #e5e1f0;
+}

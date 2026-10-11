@@ -2,7 +2,7 @@ import './about.css'
 
 function About() {
   return (
-    <section className="aboutContent">
+    <section className="contentBox">
       <h1>About</h1>
 
       <div className="content">

@@ -1,0 +1,11 @@
+.skillsSections {
+  display: flex;
+  flex-direction: column;
+  gap: 1.875rem;
+}
+
+.skillsSection h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #a9a5b5;
+}
