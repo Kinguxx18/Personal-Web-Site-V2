@@ -1,4 +1,6 @@
 import './about.css'
+// Los iconos de los traits vienen de lucide-react (https://lucide.dev),
+// una librería de iconos SVG de código abierto instalada con npm.
 import { Coffee, Footprints, Gamepad2, HeartPulse } from 'lucide-react'
 import SectionHeading from '../../components/SectionHeading/sectionHeading'
 import TraitCard from '../../components/TraitCard/traitCard'
