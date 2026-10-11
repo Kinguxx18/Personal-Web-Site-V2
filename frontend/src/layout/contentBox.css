@@ -10,6 +10,12 @@
   background: rgba(15, 15, 23, 0.88);
 }
 
+@media (max-width: 48rem) {
+  .contentBox {
+    padding: 1.5rem 1rem;
+  }
+}
+
 .contentBox h1 {
   margin: 0 0 1.875rem;
 
