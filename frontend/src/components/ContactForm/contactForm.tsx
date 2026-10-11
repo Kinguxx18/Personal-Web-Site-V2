@@ -5,6 +5,10 @@ import { LIMITS } from '../../../shared/contact.ts'
 import { useContactForm } from '../../hooks/useContactForm'
 import FormField from '../FormField/formField'
 
+// reCAPTCHA v2 flow, step 1 (browser): the widget shows the checkbox and, once
+// the visitor solves it, hands us a one-time token. The site key is public, so
+// it is the only reCAPTCHA value with the VITE_ prefix (exposed to the bundle).
+// The matching secret key stays on the server (see server/contact/recaptcha.ts).
 const SITE_KEY = import.meta.env.VITE_RECAPTCHA_SITE_KEY as string | undefined
 
 function ContactForm() {
@@ -14,7 +18,8 @@ function ContactForm() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     const attempted = await submit(event)
-    // A reCAPTCHA token is single-use, so the widget restarts after every send.
+    // Step 2: the token travels with the form data to /api/contact. Google only
+    // accepts a token once, so the widget is reset after every send attempt.
     if (attempted) recaptchaRef.current?.reset()
   }
 
@@ -61,6 +66,8 @@ function ContactForm() {
             ref={recaptchaRef}
             sitekey={SITE_KEY}
             theme="dark"
+            // onChange fires with the token when solved and with null if it
+            // is cleared; tokens also expire after ~2 minutes (onExpired).
             onChange={(token) => setToken(token ?? '')}
             onExpired={() => setToken('')}
           />

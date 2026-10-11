@@ -53,6 +53,8 @@ export function useContactForm() {
       setFormError(error instanceof ContactError ? error.message : GENERIC_ERROR)
       setStatus('error')
     } finally {
+      // The token was consumed by the server (or rejected); drop it so the
+      // visitor must solve a fresh reCAPTCHA for the next message.
       setToken('')
     }
 

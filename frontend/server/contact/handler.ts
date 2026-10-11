@@ -50,6 +50,8 @@ export async function handleContactRequest(
     return json(400, { error: 'Invalid data', errors: result.errors })
   }
 
+  // reCAPTCHA is checked before sending any email, after the cheap local
+  // validation, so bots cannot trigger Resend calls without a valid token.
   let isHuman: boolean
   try {
     isHuman = await verifyRecaptcha(result.value.recaptchaToken, secret)
