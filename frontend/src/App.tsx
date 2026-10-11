@@ -1,8 +1,8 @@
 import './App.css'
-import About from './pages/About/about'
+import MainLayout from './layout/mainLayout'
 
 function App() {
-  return <About />
+  return <MainLayout />
 }
 
 export default App

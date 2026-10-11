@@ -14,5 +14,5 @@ body {
 }
 
 body {
-  background: #08080d;
+  background: var(--color-bg);
 }
