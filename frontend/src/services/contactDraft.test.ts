@@ -1,92 +1,58 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
-import { LIMITS } from '../../shared/contact.ts'
-import { DRAFT_KEY, loadDraft, saveDraft } from './contactDraft.ts'
-
-afterEach(() => vi.unstubAllGlobals())
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { loadDraft, saveDraft } from './contactDraft.ts'
 
 const EMPTY = { name: '', email: '', subject: '', message: '' }
 const draft = { name: 'Ada', email: 'ada@example.com', subject: 'Hello', message: 'Hi\nthere' }
 
-function stubStorage(initial: Record<string, string> = {}) {
-  const store = new Map(Object.entries(initial))
-  vi.stubGlobal('sessionStorage', {
-    getItem: (key: string) => store.get(key) ?? null,
-    setItem: (key: string, value: string) => void store.set(key, value),
-    removeItem: (key: string) => void store.delete(key),
-  })
-  return store
-}
-
-function stubBlockedStorage() {
-  const fail = () => {
-    throw new Error('storage blocked')
-  }
-  vi.stubGlobal('sessionStorage', { getItem: fail, setItem: fail, removeItem: fail })
-}
+// The draft is module state, so every test starts from an empty one.
+beforeEach(() => saveDraft(EMPTY))
+afterEach(() => vi.unstubAllGlobals())
 
 describe('contact draft', () => {
-  it('returns an empty draft when nothing is stored', () => {
-    stubStorage()
+  it('returns an empty draft when nothing was saved', () => {
     expect(loadDraft()).toEqual(EMPTY)
   })
 
-  it('restores what was saved', () => {
-    stubStorage()
+  it('restores what was saved, as when coming back to the Contact page', () => {
     saveDraft(draft)
     expect(loadDraft()).toEqual(draft)
   })
 
-  it('stores only the four form fields', () => {
-    const store = stubStorage()
-    saveDraft(draft)
-    expect(Object.keys(JSON.parse(store.get(DRAFT_KEY)!)).sort()).toEqual(
-      ['email', 'message', 'name', 'subject'],
-    )
-  })
-
-  it('removes the stored entry when every field is empty', () => {
-    const store = stubStorage()
+  it('is cleared by saving an empty form, as after a successful send', () => {
     saveDraft(draft)
     saveDraft(EMPTY)
-    expect(store.has(DRAFT_KEY)).toBe(false)
-  })
-
-  it('ignores corrupt JSON', () => {
-    stubStorage({ [DRAFT_KEY]: '{not json' })
     expect(loadDraft()).toEqual(EMPTY)
   })
 
-  it.each(['null', '[]', '"text"', '5'])('ignores the stored value %s', (raw) => {
-    stubStorage({ [DRAFT_KEY]: raw })
-    expect(loadDraft()).toEqual(EMPTY)
+  it('is lost when the page is reloaded (the module is evaluated again)', async () => {
+    saveDraft(draft)
+
+    vi.resetModules()
+    const reloaded = await import('./contactDraft.ts')
+
+    expect(reloaded.loadDraft()).toEqual(EMPTY)
   })
 
-  it('keeps valid string fields and ignores the rest', () => {
-    stubStorage({ [DRAFT_KEY]: JSON.stringify({ name: 'Ada', email: 42, subject: null }) })
-    expect(loadDraft()).toEqual({ ...EMPTY, name: 'Ada' })
+  it('never touches the browser storage', () => {
+    const forbidden = () => {
+      throw new Error('storage must not be used')
+    }
+    vi.stubGlobal('sessionStorage', { getItem: forbidden, setItem: forbidden, removeItem: forbidden })
+    vi.stubGlobal('localStorage', { getItem: forbidden, setItem: forbidden, removeItem: forbidden })
+
+    saveDraft(draft)
+    expect(loadDraft()).toEqual(draft)
   })
 
-  it('truncates stored values to the field limits', () => {
-    stubStorage({
-      [DRAFT_KEY]: JSON.stringify({
-        name: 'a'.repeat(LIMITS.name + 50),
-        message: 'b'.repeat(LIMITS.message + 50),
-      }),
-    })
+  it('returns a copy, so editing the result does not change the saved draft', () => {
+    saveDraft(draft)
     const loaded = loadDraft()
-    expect(loaded.name).toHaveLength(LIMITS.name)
-    expect(loaded.message).toHaveLength(LIMITS.message)
+    loaded.name = 'Changed'
+    expect(loadDraft().name).toBe('Ada')
   })
 
-  it('does not throw when the storage is blocked', () => {
-    stubBlockedStorage()
-    expect(() => saveDraft(draft)).not.toThrow()
-    expect(loadDraft()).toEqual(EMPTY)
-  })
-
-  it('does not throw when there is no sessionStorage at all', () => {
-    vi.stubGlobal('sessionStorage', undefined)
-    expect(() => saveDraft(draft)).not.toThrow()
-    expect(loadDraft()).toEqual(EMPTY)
+  it('keeps only the four form fields', () => {
+    saveDraft({ ...draft, recaptchaToken: 'secret-token' } as typeof draft)
+    expect(Object.keys(loadDraft()).sort()).toEqual(['email', 'message', 'name', 'subject'])
   })
 })

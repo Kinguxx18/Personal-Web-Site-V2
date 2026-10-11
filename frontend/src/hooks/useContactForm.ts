@@ -16,15 +16,16 @@ const EMPTY_VALUES: ContactValues = { name: '', email: '', subject: '', message:
 const GENERIC_ERROR = "Couldn't send your message. Please try again later."
 
 export function useContactForm() {
-  // Starts from the draft saved before a page refresh (empty if none).
+  // Starts from the draft kept while navigating between pages (empty after a
+  // page refresh).
   const [values, setValues] = useState<ContactValues>(loadDraft)
   const [errors, setErrors] = useState<ContactErrors>({})
   const [status, setStatus] = useState<ContactStatus>('idle')
   const [formError, setFormError] = useState('')
   const [token, setToken] = useState('')
 
-  // Keeps the draft in sync; saving an empty form (after a successful send)
-  // removes it.
+  // Keeps the in-memory draft in sync, so leaving and coming back to the
+  // Contact page keeps the fields. An empty form (after a send) clears it.
   useEffect(() => {
     saveDraft(values)
   }, [values])
