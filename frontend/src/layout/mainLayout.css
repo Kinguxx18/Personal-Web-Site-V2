@@ -21,5 +21,5 @@
       rgba(67, 39, 90, 0.35),
       transparent 35%
     ),
-    #08080d;
+    var(--color-bg);
 }
