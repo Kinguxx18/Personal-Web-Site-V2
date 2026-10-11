@@ -1,4 +1,5 @@
 import './mainLayout.css'
+import './contentBox.css'
 import { Outlet } from 'react-router-dom'
 import Navbar from '../components/Navbar/navbar'
 
