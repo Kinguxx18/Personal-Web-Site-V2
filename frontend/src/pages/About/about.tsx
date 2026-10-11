@@ -24,8 +24,13 @@ function About() {
 
         <section className="aboutText" aria-labelledby="about-heading">
           <SectionHeading id="about-heading">About</SectionHeading>
-          <p>This is where the About content will go.</p>
-          <p>My vision as a developer, my traits, and more about me.</p>
+          <p>
+            I believe being a good developer goes beyond writing code. For me,
+            maintaining a healthy lifestyle, exercising, and enjoying a good cup
+            of coffee are important parts of keeping my mind clear and finding
+            balance in my daily life. I'm also a big anime fan, and I enjoy
+            exploring other interests outside of technology.
+          </p>
         </section>
       </div>
 
