@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { validateContact, type ContactErrors } from '../../shared/contact.ts'
+import { loadDraft, saveDraft } from '../services/contactDraft.ts'
 import { ContactError, sendContact } from '../services/contactService.ts'
 
 export type ContactValues = {
@@ -15,11 +16,18 @@ const EMPTY_VALUES: ContactValues = { name: '', email: '', subject: '', message:
 const GENERIC_ERROR = "Couldn't send your message. Please try again later."
 
 export function useContactForm() {
-  const [values, setValues] = useState<ContactValues>(EMPTY_VALUES)
+  // Starts from the draft saved before a page refresh (empty if none).
+  const [values, setValues] = useState<ContactValues>(loadDraft)
   const [errors, setErrors] = useState<ContactErrors>({})
   const [status, setStatus] = useState<ContactStatus>('idle')
   const [formError, setFormError] = useState('')
   const [token, setToken] = useState('')
+
+  // Keeps the draft in sync; saving an empty form (after a successful send)
+  // removes it.
+  useEffect(() => {
+    saveDraft(values)
+  }, [values])
 
   function setField(field: keyof ContactValues, value: string) {
     setValues((current) => ({ ...current, [field]: value }))
