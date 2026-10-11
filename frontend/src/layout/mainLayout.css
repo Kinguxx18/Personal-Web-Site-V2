@@ -1,0 +1,25 @@
+.mainLayout {
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin: 0;
+  padding: 0;
+
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(48, 42, 95, 0.35),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 90% 90%,
+      rgba(67, 39, 90, 0.35),
+      transparent 35%
+    ),
+    var(--color-bg);
+}

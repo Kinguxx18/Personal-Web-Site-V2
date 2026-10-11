@@ -1,0 +1,32 @@
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 20rem;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100vh;
+}
+
+body {
+  background: var(--color-bg);
+}
+:focus-visible {
+  outline: 0.125rem solid var(--color-blue-soft);
+  outline-offset: 0.125rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
