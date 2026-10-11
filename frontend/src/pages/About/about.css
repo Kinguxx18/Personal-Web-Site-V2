@@ -1,7 +1,126 @@
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+.aboutHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'name'
+    'role'
+    'avatar'
+    'text';
+  gap: 1rem;
+  justify-items: center;
+  padding: 1.5rem 1rem;
 
-  color: #a9a5b5;
+  border-radius: 0.75rem;
+
+  background:
+    linear-gradient(rgba(5, 6, 13, 0.7), rgba(5, 6, 13, 0.7)),
+    url('../../assets/background.jpg') center / cover no-repeat;
+}
+
+.contentBox .aboutName {
+  grid-area: name;
+  margin: 0;
+
+  text-align: center;
+  font-size: 1.75rem;
+  letter-spacing: 0.04em;
+
+  background: linear-gradient(90deg, #ffd36e, #ffb23e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.aboutRole {
+  grid-area: role;
+  margin: 0;
+
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #e5e1f0;
+}
+
+.aboutAvatar {
+  grid-area: avatar;
+  height: 18rem;
+  width: auto;
+
+  /* Mantiene los píxeles nítidos al escalar el pixel art */
+  image-rendering: pixelated;
+
+  /* Aura: dos drop-shadow apilados. A diferencia de box-shadow, drop-shadow
+     sigue el contorno del PNG transparente, así el brillo rodea al personaje
+     y no a un rectángulo.
+     1) azul (--color-blue), cerca y más intenso: borde de luz.
+     2) morado (--color-purple), más difuso: halo exterior. */
+  filter: drop-shadow(0 0 0.75rem rgba(61, 107, 255, 0.7))
+    drop-shadow(0 0 2rem rgba(143, 77, 255, 0.55));
+}
+
+.aboutText {
+  grid-area: text;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1rem 1.25rem;
+
+  border-radius: 0.75rem;
+  background: rgba(15, 15, 23, 0.7);
+}
+
+.aboutText p {
+  margin: 0 0 0.75rem;
+  line-height: 1.6;
+}
+
+.aboutText p:last-child {
+  margin-bottom: 0;
+}
+
+.aboutTraits {
+  margin-top: 1.875rem;
+}
+
+.aboutTraitsList {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .aboutHero {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'name avatar'
+      'role avatar'
+      'text avatar';
+    align-content: center;
+    justify-items: start;
+    column-gap: 3rem;
+    padding: 2.5rem;
+  }
+
+  .contentBox .aboutName {
+    text-align: left;
+    font-size: 3rem;
+    letter-spacing: 0.06em;
+  }
+
+  .aboutAvatar {
+    align-self: center;
+    height: 24rem;
+  }
+
+  .aboutRole {
+    font-size: 1.125rem;
+    letter-spacing: 0.15em;
+  }
+
+  .aboutTraitsList {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
