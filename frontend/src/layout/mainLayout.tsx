@@ -1,11 +1,15 @@
 import './mainLayout.css'
-import About from '../pages/About/about'
+import { Outlet } from 'react-router-dom'
+import Navbar from '../components/Navbar/navbar'
 
 function MainLayout() {
   return (
-    <main className="mainLayout">
-      <About />
-    </main>
+    <div className="mainLayout">
+      <Navbar />
+      <main className="mainContent">
+        <Outlet />
+      </main>
+    </div>
   )
 }
 

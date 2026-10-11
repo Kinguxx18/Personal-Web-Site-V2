@@ -1,6 +1,6 @@
 .aboutContent {
     width: min(100%, 68.75rem);
-    min-height: 97vh;
+    flex: 1;
     margin: 1.25rem auto 0;
     padding: 2.5rem;
     box-sizing: border-box;
