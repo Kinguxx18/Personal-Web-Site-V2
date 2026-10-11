@@ -1,18 +1,18 @@
 .aboutContent {
-    width: min(100%, 1100px);
+    width: min(100%, 68.75rem);
     min-height: 97vh;
-    margin: 20px auto 0;
-    padding: 40px;
+    margin: 1.25rem auto 0;
+    padding: 2.5rem;
     box-sizing: border-box;
 
-    border: 1px solid rgba(130, 120, 170, 0.18);
-    border-radius: 16px;
+    border: 0.0625rem solid rgba(130, 120, 170, 0.18);
+    border-radius: 1rem;
 
     background: rgba(15, 15, 23, 0.88);
 }
 
 .aboutContent h1 {
-  margin: 0 0 30px;
+  margin: 0 0 1.875rem;
 
   text-align: center;
   font-size: 2rem;
@@ -22,7 +22,7 @@
 .content {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 1.25rem;
 
   color: #a9a5b5;
 }

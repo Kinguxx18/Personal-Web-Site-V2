@@ -2,7 +2,7 @@ html,
 body,
 #root {
   width: 100%;
-  min-width: 320px;
+  min-width: 20rem;
   min-height: 100%;
   margin: 0;
   padding: 0;
@@ -17,8 +17,8 @@ body {
   background: var(--color-bg);
 }
 :focus-visible {
-  outline: 2px solid var(--color-blue-soft);
-  outline-offset: 2px;
+  outline: 0.125rem solid var(--color-blue-soft);
+  outline-offset: 0.125rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
