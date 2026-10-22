@@ -3,7 +3,7 @@ import SectionHeading from '../../components/SectionHeading/sectionHeading'
 import TraitCard from '../../components/TraitCard/traitCard'
 import { TRAITS } from './traits'
 // avatar.png comes from avatar.jpg: it was cropped to the character, and the
-// checkerboard background (flood fill from the edges) and the light outline
+// checkerboard background flood fill from the edges and the light outline
 // pixels were removed.
 import avatar from '../../assets/avatar.png'
 
