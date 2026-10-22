@@ -14,7 +14,7 @@
   font-weight: 800;
   letter-spacing: 0.1em;
 
-  background: var(--gradient-name);
+  background: white;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
