@@ -1,8 +1,8 @@
 
 import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3'
 import { config } from '@keystone-6/core'
-import { lists } from './schema.ts'
-import { withAuth, session } from './auth.ts'
+import { lists } from './schema'
+import { withAuth, session } from './auth'
 
 export default withAuth(
   config({
@@ -49,27 +49,7 @@ export default withAuth(
       },
     },
 
-    apolloConfig: {
-      plugins: [
-        {
-          async requestDidStart(requestContext) {
-            console.log(
-              'graphql operation',
-              requestContext.request.operationName ?? '(unnamed operation)'
-            )
-
-            return {
-              async didEncounterErrors(requestContext) {
-                console.error(...requestContext.errors)
-              },
-            }
-          },
-        },
-      ],
-    },
-
     lists,
     session,
   })
 )
-
