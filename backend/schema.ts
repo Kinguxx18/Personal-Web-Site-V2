@@ -24,6 +24,8 @@ export const lists = {
     access: allowAll,
     fields: {
       name: text({ validation: { isRequired: true } }),
+
+      iconSlug: text(),
       category: select({
         type: 'enum',
         options: [
@@ -34,6 +36,7 @@ export const lists = {
         ],
         validation: { isRequired: true },
       }),
+
       order: integer({ defaultValue: 0 }),
     },
   }),

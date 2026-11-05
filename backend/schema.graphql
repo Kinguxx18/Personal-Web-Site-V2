@@ -114,6 +114,7 @@ input UserCreateInput {
 type Skill {
   id: ID!
   name: String
+  iconSlug: String
   category: SkillCategoryType
   order: Int
 }
@@ -135,6 +136,7 @@ input SkillWhereInput {
   NOT: [SkillWhereInput!]
   id: IDFilter
   name: StringFilter
+  iconSlug: StringFilter
   category: SkillCategoryTypeNullableFilter
   order: IntNullableFilter
 }
@@ -160,12 +162,14 @@ input IntNullableFilter {
 input SkillOrderByInput {
   id: OrderDirection
   name: OrderDirection
+  iconSlug: OrderDirection
   category: OrderDirection
   order: OrderDirection
 }
 
 input SkillUpdateInput {
   name: String
+  iconSlug: String
   category: SkillCategoryType
   order: Int
 }
@@ -177,6 +181,7 @@ input SkillUpdateArgs {
 
 input SkillCreateInput {
   name: String
+  iconSlug: String
   category: SkillCategoryType
   order: Int
 }
