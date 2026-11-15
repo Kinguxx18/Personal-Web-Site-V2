@@ -4,11 +4,19 @@ import { config } from '@keystone-6/core'
 import { lists } from './schema'
 import { withAuth, session } from './auth'
 
+// Comma-separated list of frontend origins allowed to call the API.
+const corsOrigins = (process.env.CORS_ORIGIN ?? 'http://localhost:5173')
+  .split(',')
+  .map(origin => origin.trim())
+  .filter(Boolean)
+
+const databaseUrl = process.env.DATABASE_URL ?? 'file:./keystone.db'
+
 export default withAuth(
   config({
     server: {
       cors: {
-        origin: ['http://localhost:5173'],
+        origin: corsOrigins,
         credentials: true,
       },
     },
@@ -16,12 +24,14 @@ export default withAuth(
     db: {
       provider: 'sqlite',
       prismaClientOptions: () => ({
-        adapter: new PrismaBetterSqlite3({ url: 'file:./keystone.db' }),
+        adapter: new PrismaBetterSqlite3({ url: databaseUrl }),
       }),
 
       async onConnect(context) {
         // Create an initial user if none exist.
-        // Development only; do not use this in production.
+        // Development only; production admins are created deliberately.
+        if (process.env.NODE_ENV === 'production') return
+
         ;(async () => {
           const sudoContext = context.sudo()
 

@@ -190,6 +190,7 @@ type Trait {
   id: ID!
   title: String
   description: String
+  icon: String
   order: Int
 }
 
@@ -204,19 +205,36 @@ input TraitWhereInput {
   id: IDFilter
   title: StringFilter
   description: StringFilter
+  icon: StringNullableFilter
   order: IntNullableFilter
+}
+
+input StringNullableFilter {
+  equals: String
+  in: [String!]
+  notIn: [String!]
+  lt: String
+  lte: String
+  gt: String
+  gte: String
+  contains: String
+  startsWith: String
+  endsWith: String
+  not: StringNullableFilter
 }
 
 input TraitOrderByInput {
   id: OrderDirection
   title: OrderDirection
   description: OrderDirection
+  icon: OrderDirection
   order: OrderDirection
 }
 
 input TraitUpdateInput {
   title: String
   description: String
+  icon: String
   order: Int
 }
 
@@ -228,11 +246,13 @@ input TraitUpdateArgs {
 input TraitCreateInput {
   title: String
   description: String
+  icon: String
   order: Int
 }
 
 type About {
   id: ID!
+  name: String
   title: String
   description: String
 }
@@ -246,17 +266,20 @@ input AboutWhereInput {
   OR: [AboutWhereInput!]
   NOT: [AboutWhereInput!]
   id: IDFilter
+  name: StringFilter
   title: StringFilter
   description: StringFilter
 }
 
 input AboutOrderByInput {
   id: OrderDirection
+  name: OrderDirection
   title: OrderDirection
   description: OrderDirection
 }
 
 input AboutUpdateInput {
+  name: String
   title: String
   description: String
 }
@@ -267,8 +290,59 @@ input AboutUpdateArgs {
 }
 
 input AboutCreateInput {
+  name: String
   title: String
   description: String
+}
+
+type Contact {
+  id: ID!
+  intro: String
+  email: String
+  linkedinUrl: String
+  githubUrl: String
+}
+
+input ContactWhereUniqueInput {
+  id: ID
+}
+
+input ContactWhereInput {
+  AND: [ContactWhereInput!]
+  OR: [ContactWhereInput!]
+  NOT: [ContactWhereInput!]
+  id: IDFilter
+  intro: StringFilter
+  email: StringFilter
+  linkedinUrl: StringFilter
+  githubUrl: StringFilter
+}
+
+input ContactOrderByInput {
+  id: OrderDirection
+  intro: OrderDirection
+  email: OrderDirection
+  linkedinUrl: OrderDirection
+  githubUrl: OrderDirection
+}
+
+input ContactUpdateInput {
+  intro: String
+  email: String
+  linkedinUrl: String
+  githubUrl: String
+}
+
+input ContactUpdateArgs {
+  where: ContactWhereUniqueInput!
+  data: ContactUpdateInput!
+}
+
+input ContactCreateInput {
+  intro: String
+  email: String
+  linkedinUrl: String
+  githubUrl: String
 }
 
 """
@@ -301,6 +375,12 @@ type Mutation {
   updateAbouts(data: [AboutUpdateArgs!]!): [About]
   deleteAbout(where: AboutWhereUniqueInput!): About
   deleteAbouts(where: [AboutWhereUniqueInput!]!): [About]
+  createContact(data: ContactCreateInput!): Contact
+  createContacts(data: [ContactCreateInput!]!): [Contact]
+  updateContact(where: ContactWhereUniqueInput!, data: ContactUpdateInput!): Contact
+  updateContacts(data: [ContactUpdateArgs!]!): [Contact]
+  deleteContact(where: ContactWhereUniqueInput!): Contact
+  deleteContacts(where: [ContactWhereUniqueInput!]!): [Contact]
   endSession: Boolean!
   authenticateUserWithPassword(email: String!, password: String!): UserAuthenticationWithPasswordResult
 }
@@ -329,6 +409,9 @@ type Query {
   about(where: AboutWhereUniqueInput!): About
   abouts(where: AboutWhereInput! = {}, orderBy: [AboutOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: AboutWhereUniqueInput): [About!]
   aboutsCount(where: AboutWhereInput! = {}): Int
+  contact(where: ContactWhereUniqueInput!): Contact
+  contacts(where: ContactWhereInput! = {}, orderBy: [ContactOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ContactWhereUniqueInput): [Contact!]
+  contactsCount(where: ContactWhereInput! = {}): Int
   keystone: KeystoneMeta!
   authenticatedItem: User
 }

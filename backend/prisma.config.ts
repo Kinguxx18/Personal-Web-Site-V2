@@ -6,6 +6,6 @@ export default defineConfig({
     path: 'migrations',
   },
   datasource: {
-    url: 'file:./keystone.db',
+    url: process.env.DATABASE_URL ?? 'file:./keystone.db',
   },
 })

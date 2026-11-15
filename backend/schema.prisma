@@ -27,14 +27,24 @@ model Skill {
 }
 
 model Trait {
-  id          String @id @default(cuid())
-  title       String @default("")
-  description String @default("")
-  order       Int?   @default(0)
+  id          String  @id @default(cuid())
+  title       String  @default("")
+  description String  @default("")
+  icon        String?
+  order       Int?    @default(0)
 }
 
 model About {
   id          String @id @default(cuid())
+  name        String @default("")
   title       String @default("")
   description String @default("")
+}
+
+model Contact {
+  id          String @id @default(cuid())
+  intro       String @default("")
+  email       String @default("")
+  linkedinUrl String @default("")
+  githubUrl   String @default("")
 }

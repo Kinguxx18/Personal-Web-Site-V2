@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "keystone dev",
     "start": "keystone start",
-    "build": "keystone build"
+    "build": "keystone build",
+    "seed": "esbuild seed.ts --bundle --platform=node --packages=external --outfile=.keystone/seed.js --log-level=warning && node .keystone/seed.js"
   },
   "dependencies": {
     "@keystone-6/auth": "^10.0.2",
