@@ -1,10 +1,53 @@
 :root {
-  --color-bg: #05060d;
+  /* Surfaces: a medium, muted purple with slightly darker layers on top. */
+  --color-bg: #4b3f72;
+  --color-surface: #3d335f;
+  --color-surface-strong: #342b52;
+  --color-border: rgba(255, 255, 255, 0.14);
+  --color-border-strong: rgba(255, 255, 255, 0.28);
 
-  --color-blue: #3d6bff;
-  --color-purple: #8f4dff;
-  --color-blue-soft: #6f93ff;
+  /* Text */
+  --color-text: #f5f2fb;
+  --color-text-muted: #d2c9e8;
+  --color-text-subtle: #b7acd6; /* only on surfaces, not on --color-bg */
 
-  --gradient-accent: linear-gradient(90deg, var(--color-blue), var(--color-purple));
-  --gradient-name: linear-gradient(90deg, var(--color-blue-soft), var(--color-purple));
+  /* Accents */
+  --color-accent: #f3cd6b;
+  --color-accent-strong: #ffdc85;
+  --color-on-accent: #2a2145;
+  --color-error: #ffb3bf;
+  --color-success: #7fe0a6;
+  --color-logo-tile: #f7f5fc;
+
+  /* Skill categories */
+  --color-frontend: #8ec0ff;
+  --color-backend: #7fe0a6;
+  --color-tools: #ffb37a;
+  --color-cloud: #6fe0ee;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  /* Shape */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --shadow-card: 0 0.5rem 1.5rem rgba(20, 14, 40, 0.25);
+
+  --container-width: 68rem;
+  --container-padding: clamp(1rem, 4vw, 2rem);
 }

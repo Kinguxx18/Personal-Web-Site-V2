@@ -2,23 +2,79 @@ html,
 body,
 #root {
   width: 100%;
-  min-width: 20rem;
   min-height: 100%;
-  margin: 0;
-  padding: 0;
 }
 
-html,
-body {
+html {
   min-height: 100vh;
 }
 
 body {
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
   background: var(--color-bg);
 }
+
 :focus-visible {
-  outline: 0.125rem solid var(--color-blue-soft);
-  outline-offset: 0.125rem;
+  outline: 0.1875rem solid var(--color-accent);
+  outline-offset: 0.1875rem;
+  border-radius: 0.125rem;
+}
+
+/* Centered, max-width column shared by the navbar, pages and footer. */
+.container {
+  width: min(100% - 2 * var(--container-padding), var(--container-width));
+  margin-inline: auto;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Shared button styles (used by the contact form and retry buttons). */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-3) var(--space-5);
+
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  transition: background-color 0.15s ease;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--color-accent-strong);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.buttonSecondary {
+  color: var(--color-text);
+  background: transparent;
+  border: 0.0625rem solid var(--color-border-strong);
+}
+
+.buttonSecondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
 }
 
 @media (prefers-reduced-motion: reduce) {
