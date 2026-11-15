@@ -3,29 +3,10 @@
   background: var(--color-surface-strong);
 }
 
-.inner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-3) var(--space-5);
-  padding-block: var(--space-5);
+.copyright {
+  padding-block: var(--space-4);
 
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
-}
-
-.copyright {
-  margin-left: auto;
-}
-
-@media (max-width: 40rem) {
-  .inner {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .copyright {
-    margin-left: 0;
-  }
+  text-align: center;
+  color: var(--color-text-subtle);
 }

@@ -1,29 +1,31 @@
 :root {
-  /* Surfaces: a medium, muted purple with slightly darker layers on top. */
-  --color-bg: #4b3f72;
-  --color-surface: #3d335f;
-  --color-surface-strong: #342b52;
-  --color-border: rgba(255, 255, 255, 0.14);
-  --color-border-strong: rgba(255, 255, 255, 0.28);
+  /* Surfaces: deep blue background with lighter cards on top. */
+  --color-bg: #0b1220;
+  --color-surface: #17243a;
+  --color-surface-strong: #0f1a2c; /* navbar, footer, inputs and skill chips */
+  --color-border: rgba(234, 242, 255, 0.1);
+  --color-border-strong: rgba(234, 242, 255, 0.22);
 
   /* Text */
-  --color-text: #f5f2fb;
-  --color-text-muted: #d2c9e8;
-  --color-text-subtle: #b7acd6; /* only on surfaces, not on --color-bg */
+  --color-text: #eaf2ff;
+  --color-text-muted: #b6c3db;
+  --color-text-subtle: #94a3bf;
 
-  /* Accents */
-  --color-accent: #f3cd6b;
-  --color-accent-strong: #ffdc85;
-  --color-on-accent: #2a2145;
-  --color-error: #ffb3bf;
-  --color-success: #7fe0a6;
-  --color-logo-tile: #f7f5fc;
+  /* Accents: purple is the primary brand color, cyan supports it. */
+  --color-accent: #a78bfa;
+  --color-accent-strong: #c4b5fd;
+  --color-accent-soft: rgba(167, 139, 250, 0.14);
+  --color-on-accent: #0b1220;
+  --color-secondary: #22d3ee;
+  --color-error: #fca5a5;
+  --color-success: #4ade80;
+  --color-logo-tile: #f1f5ff;
 
   /* Skill categories */
-  --color-frontend: #8ec0ff;
-  --color-backend: #7fe0a6;
-  --color-tools: #ffb37a;
-  --color-cloud: #6fe0ee;
+  --color-frontend: #60a5fa;
+  --color-backend: #4ade80;
+  --color-tools: #fb923c;
+  --color-cloud: #22d3ee;
 
   /* Typography */
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -46,7 +48,7 @@
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
-  --shadow-card: 0 0.5rem 1.5rem rgba(20, 14, 40, 0.25);
+  --shadow-card: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.3);
 
   --container-width: 68rem;
   --container-padding: clamp(1rem, 4vw, 2rem);
