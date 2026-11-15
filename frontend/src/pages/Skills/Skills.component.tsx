@@ -11,7 +11,7 @@ function Skills() {
 
   return (
     <>
-      <PageHeader title="Skills" intro="Technologies and tools I work with, grouped by area." />
+      <PageHeader title="Skills" intro="Technologies and tools I work with." />
 
       {skills.status === 'loading' && <StatusMessage kind="loading">Loading skills…</StatusMessage>}
 

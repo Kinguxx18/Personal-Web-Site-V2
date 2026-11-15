@@ -1,18 +1,30 @@
+import type { Contact } from '../../types/portfolio.types.ts'
+import { getSocialLinks } from '../../utils/contact.util.ts'
+import SocialLinks from '../SocialLinks/SocialLinks.component'
 import styles from './Footer.module.css'
 
 type FooterProps = {
   name?: string
+  contact: Contact | null
 }
 
-function Footer({ name }: FooterProps) {
+function Footer({ name, contact }: FooterProps) {
+  const links = getSocialLinks(contact)
   const year = new Date().getFullYear()
 
   return (
     <footer className={styles.footer}>
-      <p className={`container ${styles.copyright}`}>
-        © {name ? `${name} ` : ''}
-        {year}
-      </p>
+      <div className={`container ${styles.inner}`}>
+        {links.length > 0 && (
+          <nav aria-label="Social links">
+            <SocialLinks links={links} />
+          </nav>
+        )}
+        <p className={styles.copyright}>
+          © {name ? `${name} ` : ''}
+          {year}
+        </p>
+      </div>
     </footer>
   )
 }

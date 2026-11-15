@@ -1,10 +1,7 @@
-import { Mail } from 'lucide-react'
 import SectionHeading from '../../components/SectionHeading/SectionHeading.component'
-import SocialLinks from '../../components/SocialLinks/SocialLinks.component'
 import StatusMessage from '../../components/StatusMessage/StatusMessage.component'
 import TraitCard from '../../components/TraitCard/TraitCard.component'
 import { useProfile } from '../../hooks/useProfile.hook.ts'
-import { getSocialLinks } from '../../utils/contact.util.ts'
 import styles from './About.module.css'
 
 function About() {
@@ -25,11 +22,9 @@ function About() {
     )
   }
 
-  const { about, contact, traits } = profile.data
+  const { about, traits } = profile.data
   // The biography is plain text; blank lines separate paragraphs.
   const paragraphs = about?.description.split(/\n\s*\n/).filter((text) => text.trim()) ?? []
-  const links = getSocialLinks(contact)
-  const email = contact?.email.trim()
 
   return (
     <div className={styles.page}>
@@ -47,19 +42,6 @@ function About() {
             <p className={styles.empty}>The biography has not been added yet.</p>
           )}
         </div>
-
-        {(links.length > 0 || email) && (
-          <div className={styles.connect}>
-            <h2 className={styles.connectTitle}>Find me online</h2>
-            {email && (
-              <a className={styles.email} href={`mailto:${email}`}>
-                <Mail className={styles.emailIcon} aria-hidden="true" />
-                {email}
-              </a>
-            )}
-            {links.length > 0 && <SocialLinks links={links} />}
-          </div>
-        )}
       </section>
 
       {traits.length > 0 && (

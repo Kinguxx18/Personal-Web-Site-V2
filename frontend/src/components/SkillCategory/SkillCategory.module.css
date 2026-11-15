@@ -4,7 +4,6 @@
   padding: var(--space-5);
 
   border: 0.0625rem solid var(--color-border);
-  border-top: 0.25rem solid var(--category-color);
   border-radius: var(--radius-md);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);

@@ -6,7 +6,7 @@ import { fetchProfile } from '../services/profile.service.ts'
 import styles from './MainLayout.module.css'
 
 function MainLayout() {
-  // Loaded once for the whole site: the footer shows the name, and the
+  // Loaded once for the whole site: the footer needs the name and social links, and the
   // About and Contact pages read the same data through useProfile().
   const profile = useAsyncData(fetchProfile)
   const data = profile.status === 'success' ? profile.data : null
@@ -20,7 +20,7 @@ function MainLayout() {
       <main id="main-content" className={`container ${styles.main}`} tabIndex={-1}>
         <Outlet context={profile} />
       </main>
-      <Footer name={data?.about?.name} />
+      <Footer name={data?.about?.name} contact={data?.contact ?? null} />
     </div>
   )
 }
