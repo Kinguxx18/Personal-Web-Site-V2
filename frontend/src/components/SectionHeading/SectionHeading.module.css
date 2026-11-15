@@ -1,0 +1,21 @@
+.heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Short accent line before the heading text. */
+.heading::before {
+  content: '';
+  width: 1.5rem;
+  height: 0.1875rem;
+  border-radius: 0.125rem;
+  background: var(--color-accent);
+}

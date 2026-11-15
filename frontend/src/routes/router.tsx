@@ -1,8 +1,8 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom'
-import MainLayout from '../layout/mainLayout'
-import About from '../pages/About/about'
-import Skills from '../pages/Skills/skills'
-import Contact from '../pages/Contact/contact'
+import MainLayout from '../layout/MainLayout.component'
+import About from '../pages/About/About.component'
+import Contact from '../pages/Contact/Contact.component'
+import Skills from '../pages/Skills/Skills.component'
 import { PATHS } from './paths'
 
 export const router = createBrowserRouter([

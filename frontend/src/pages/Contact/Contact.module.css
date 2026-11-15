@@ -1,0 +1,16 @@
+.card {
+  max-width: 48rem;
+  padding: clamp(var(--space-5), 4vw, var(--space-6));
+
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* Leaves the 304px reCAPTCHA widget room on phones. */
+@media (max-width: 30rem) {
+  .card {
+    padding: var(--space-4);
+  }
+}

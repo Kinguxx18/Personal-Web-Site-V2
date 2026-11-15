@@ -1,10 +1,55 @@
 :root {
-  --color-bg: #05060d;
+  /* Surfaces: deep blue background with lighter cards on top. */
+  --color-bg: #0b1220;
+  --color-surface: #17243a;
+  --color-surface-strong: #0f1a2c; /* navbar, footer, inputs and skill chips */
+  --color-border: rgba(234, 242, 255, 0.1);
+  --color-border-strong: rgba(234, 242, 255, 0.22);
 
-  --color-blue: #3d6bff;
-  --color-purple: #8f4dff;
-  --color-blue-soft: #6f93ff;
+  /* Text */
+  --color-text: #eaf2ff;
+  --color-text-muted: #b6c3db;
+  --color-text-subtle: #94a3bf;
 
-  --gradient-accent: linear-gradient(90deg, var(--color-blue), var(--color-purple));
-  --gradient-name: linear-gradient(90deg, var(--color-blue-soft), var(--color-purple));
+  /* Accents: purple is the primary brand color, cyan supports it. */
+  --color-accent: #a78bfa;
+  --color-accent-strong: #c4b5fd;
+  --color-accent-soft: rgba(167, 139, 250, 0.14);
+  --color-on-accent: #0b1220;
+  --color-secondary: #22d3ee;
+  --color-error: #fca5a5;
+  --color-success: #4ade80;
+  --color-logo-tile: #f1f5ff;
+
+  /* Skill categories */
+  --color-frontend: #60a5fa;
+  --color-backend: #4ade80;
+  --color-tools: #fb923c;
+  --color-cloud: #22d3ee;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  /* Shape */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --shadow-card: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.3);
+
+  --container-width: 68rem;
+  --container-padding: clamp(1rem, 4vw, 2rem);
 }

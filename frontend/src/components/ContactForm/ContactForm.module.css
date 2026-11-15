@@ -1,0 +1,59 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+/* The Google widget is a fixed 304x78px iframe. The container grows with it
+   (no overflow rule, so no inner scrollbar); the minimum height avoids a jump
+   while the widget loads. */
+.recaptcha {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 4.875rem;
+  padding-block: var(--space-1);
+}
+
+/* Below ~360px the card is narrower than 304px: scale the widget down from its
+   left edge instead of clipping it. */
+@media (max-width: 22.5rem) {
+  .recaptcha > div:first-child {
+    transform: scale(0.82);
+    transform-origin: left top;
+    margin-bottom: -0.875rem;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+.status {
+  min-height: 1.5rem;
+  color: var(--color-text);
+}
+
+.error {
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+}
+
+.success {
+  color: var(--color-success);
+}
+
+@media (min-width: 40rem) {
+  .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

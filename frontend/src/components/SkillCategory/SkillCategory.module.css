@@ -1,0 +1,109 @@
+.category {
+  --category-color: var(--color-accent);
+
+  padding: var(--space-5);
+
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.category[data-category='frontend'] {
+  --category-color: var(--color-frontend);
+}
+
+.category[data-category='backend'] {
+  --category-color: var(--color-backend);
+}
+
+.category[data-category='tools'] {
+  --category-color: var(--color-tools);
+}
+
+.category[data-category='cloud'] {
+  --category-color: var(--color-cloud);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--category-color);
+}
+
+/* Small colored marker; the label text carries the meaning on its own. */
+.title::before {
+  content: '';
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--category-color);
+}
+
+.count {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-subtle);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 3.25rem;
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-strong);
+  transition: border-color 0.15s ease;
+}
+
+.item:hover {
+  border-color: var(--category-color);
+}
+
+.name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+@media (max-width: 30rem) {
+  .category {
+    padding: var(--space-4);
+  }
+
+  .list {
+    gap: var(--space-2);
+  }
+
+  .item {
+    flex: 1 1 calc(50% - var(--space-2));
+    min-width: 0;
+  }
+
+  .name {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+}

@@ -1,0 +1,21 @@
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-5);
+
+  border: 0.0625rem dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+}
+
+.error {
+  border-style: solid;
+  border-color: var(--color-error);
+}
+
+.error p {
+  color: var(--color-error);
+}
