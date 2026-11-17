@@ -1,5 +1,5 @@
 import { DEFAULT_TRAIT_ICON, TRAIT_ICONS } from '../../constants/trait.constants.ts'
-import type { Trait } from '../../types/portfolio.types.ts'
+import type { Trait } from '../../types/profile.types.ts'
 import styles from './TraitCard.module.css'
 
 type TraitCardProps = Pick<Trait, 'icon' | 'title' | 'description'>

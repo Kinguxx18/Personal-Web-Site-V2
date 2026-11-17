@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { GraphQLRequestError, graphqlRequest } from './graphql.service.ts'
+import { HttpError } from './http.service.ts'
 
 afterEach(() => vi.unstubAllGlobals())
 
@@ -26,16 +27,26 @@ describe('graphqlRequest', () => {
     await expect(graphqlRequest('{ x }')).rejects.toThrow(new GraphQLRequestError('Access denied'))
   })
 
-  it('throws on HTTP errors', async () => {
-    stubFetch(async () => new Response('', { status: 500 }))
+  it('throws a GraphQLRequestError when there is no data', async () => {
+    stubFetch(async () => Response.json({ data: null }))
     await expect(graphqlRequest('{ x }')).rejects.toBeInstanceOf(GraphQLRequestError)
   })
 
-  it('throws a GraphQLRequestError when the server cannot be reached', async () => {
+  it('throws an HttpError on HTTP errors', async () => {
+    stubFetch(async () => new Response('', { status: 500 }))
+    await expect(graphqlRequest('{ x }')).rejects.toBeInstanceOf(HttpError)
+  })
+
+  it('throws an HttpError when the server cannot be reached', async () => {
     stubFetch(async () => {
       throw new TypeError('Failed to fetch')
     })
     await expect(graphqlRequest('{ x }')).rejects.toThrow(/could not reach/i)
+  })
+
+  it('throws an HttpError instead of a SyntaxError for a non-JSON answer', async () => {
+    stubFetch(async () => new Response('<html>Not Keystone</html>', { status: 200 }))
+    await expect(graphqlRequest('{ x }')).rejects.toBeInstanceOf(HttpError)
   })
 
   it('rethrows the abort error for cancelled requests', async () => {
@@ -46,5 +57,6 @@ describe('graphqlRequest', () => {
     })
     const error = await graphqlRequest('{ x }', controller.signal).catch((e: unknown) => e)
     expect(error).not.toBeInstanceOf(GraphQLRequestError)
+    expect(error).not.toBeInstanceOf(HttpError)
   })
 })

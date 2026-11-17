@@ -2,7 +2,7 @@ import PageHeader from '../../components/PageHeader/PageHeader.component'
 import SkillCategory from '../../components/SkillCategory/SkillCategory.component'
 import StatusMessage from '../../components/StatusMessage/StatusMessage.component'
 import { useAsyncData } from '../../hooks/useAsyncData.hook.ts'
-import { fetchSkills } from '../../services/skills.service.ts'
+import { fetchSkills } from '../../services/skill.service.ts'
 import { groupSkillsByCategory } from '../../utils/skill.util.ts'
 import styles from './Skills.module.css'
 

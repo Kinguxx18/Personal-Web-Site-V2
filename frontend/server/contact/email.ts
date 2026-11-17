@@ -1,4 +1,4 @@
-import type { ContactPayload } from '../../shared/contact.ts'
+import type { ContactPayload } from '../../shared/contact.types.ts'
 
 const RESEND_URL = 'https://api.resend.com/emails'
 

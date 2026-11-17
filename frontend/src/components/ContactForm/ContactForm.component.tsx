@@ -1,15 +1,15 @@
 import { useRef, type FormEvent } from 'react'
 import ReCAPTCHA from 'react-google-recaptcha'
-import { LIMITS } from '../../../shared/contact.ts'
+import { CONTACT_LIMITS } from '../../../shared/contact.validation.ts'
+import { RECAPTCHA_SITE_KEY } from '../../config/env.config.ts'
 import { useContactForm } from '../../hooks/useContactForm.hook.ts'
 import FormField from '../FormField/FormField.component'
 import styles from './ContactForm.module.css'
 
 // reCAPTCHA v2 flow, step 1 (browser): the widget shows the checkbox and, once
-// the visitor solves it, hands us a one-time token. The site key is public, so
-// it is the only reCAPTCHA value with the VITE_ prefix (exposed to the bundle).
-// The matching secret key stays on the server (see server/contact/recaptcha.ts).
-const SITE_KEY = import.meta.env.VITE_RECAPTCHA_SITE_KEY as string | undefined
+// the visitor solves it, hands us a one-time token. The site key is public
+// (see config/env.config.ts); the matching secret key stays on the server
+// (see server/contact/recaptcha.ts).
 
 function ContactForm() {
   const { values, errors, status, formError, setField, setToken, submit } =
@@ -31,7 +31,7 @@ function ContactForm() {
           label="Name"
           autoComplete="name"
           value={values.name}
-          maxLength={LIMITS.name}
+          maxLength={CONTACT_LIMITS.name}
           error={errors.name}
           onChange={(value) => setField('name', value)}
         />
@@ -41,7 +41,7 @@ function ContactForm() {
           type="email"
           autoComplete="email"
           value={values.email}
-          maxLength={LIMITS.email}
+          maxLength={CONTACT_LIMITS.email}
           error={errors.email}
           onChange={(value) => setField('email', value)}
         />
@@ -50,7 +50,7 @@ function ContactForm() {
         id="contact-subject"
         label="Subject"
         value={values.subject}
-        maxLength={LIMITS.subject}
+        maxLength={CONTACT_LIMITS.subject}
         error={errors.subject}
         onChange={(value) => setField('subject', value)}
       />
@@ -59,16 +59,16 @@ function ContactForm() {
         label="Message"
         multiline
         value={values.message}
-        maxLength={LIMITS.message}
+        maxLength={CONTACT_LIMITS.message}
         error={errors.message}
         onChange={(value) => setField('message', value)}
       />
 
-      {SITE_KEY ? (
+      {RECAPTCHA_SITE_KEY ? (
         <div className={styles.recaptcha}>
           <ReCAPTCHA
             ref={recaptchaRef}
-            sitekey={SITE_KEY}
+            sitekey={RECAPTCHA_SITE_KEY}
             theme="dark"
             // onChange fires with the token when solved and with null if it
             // is cleared; tokens also expire after ~2 minutes (onExpired).
@@ -83,7 +83,7 @@ function ContactForm() {
         </div>
       ) : (
         <p className={styles.error} role="alert">
-          reCAPTCHA is not configured. Set VITE_RECAPTCHA_SITE_KEY in .env.local.
+          reCAPTCHA is not configured.
         </p>
       )}
 

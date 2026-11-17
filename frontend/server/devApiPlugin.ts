@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { loadEnv, type Plugin } from 'vite'
+import { apiError } from './apiResponse.ts'
 import { handleContactRequest } from './contact/handler.ts'
 
 async function toWebRequest(req: IncomingMessage): Promise<Request> {
@@ -39,10 +40,14 @@ export function devApiPlugin(): Plugin {
         try {
           const response = await handleContactRequest(await toWebRequest(req), env)
           await sendWebResponse(response, res)
-        } catch {
-          res.statusCode = 500
-          res.setHeader('Content-Type', 'application/json')
-          res.end(JSON.stringify({ error: 'Unexpected server error' }))
+        } catch (error) {
+          // Last safety net for bugs in the handler or the adapter: log the
+          // details here and answer with the generic INTERNAL error.
+          console.error('[api/contact] Unexpected error:', error)
+          // If the failure happened mid-response the headers are already out
+          // and cannot be replaced; just close the connection.
+          if (res.headersSent) res.end()
+          else await sendWebResponse(apiError('INTERNAL'), res)
         }
       })
     },

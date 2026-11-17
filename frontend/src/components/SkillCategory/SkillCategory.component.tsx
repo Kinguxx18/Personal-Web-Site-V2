@@ -1,4 +1,4 @@
-import type { SkillGroup } from '../../utils/skill.util.ts'
+import type { SkillGroup } from '../../types/skill.types.ts'
 import SkillLogo from '../SkillLogo/SkillLogo.component'
 import styles from './SkillCategory.module.css'
 

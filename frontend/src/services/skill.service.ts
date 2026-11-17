@@ -1,4 +1,4 @@
-import type { Skill } from '../types/portfolio.types.ts'
+import type { Skill } from '../types/skill.types.ts'
 import { graphqlRequest } from './graphql.service.ts'
 
 const SKILLS_QUERY = `

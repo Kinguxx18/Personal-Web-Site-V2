@@ -1,4 +1,4 @@
-import type { SkillCategoryId } from '../types/portfolio.types.ts'
+import type { SkillCategoryId } from '../types/skill.types.ts'
 
 // Display order and labels; the ids match the Skill.category options in
 // backend/schema.ts. Each category's color lives in tokens.css.

@@ -1,11 +1,11 @@
-import type { Contact } from '../../types/portfolio.types.ts'
-import { getSocialLinks } from '../../utils/contact.util.ts'
+import type { ContactDetails } from '../../types/profile.types.ts'
+import { getSocialLinks } from '../../utils/socialLinks.util.ts'
 import SocialLinks from '../SocialLinks/SocialLinks.component'
 import styles from './Footer.module.css'
 
 type FooterProps = {
   name?: string
-  contact: Contact | null
+  contact: ContactDetails | null
 }
 
 function Footer({ name, contact }: FooterProps) {

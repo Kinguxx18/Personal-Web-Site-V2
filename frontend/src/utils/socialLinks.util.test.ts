@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getSocialLinks } from './contact.util.ts'
+import { getSocialLinks } from './socialLinks.util.ts'
 
 const contact = {
   intro: '',

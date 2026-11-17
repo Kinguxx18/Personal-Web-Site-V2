@@ -1,23 +1,16 @@
-export const LIMITS = {
+import type { ContactErrors, ContactPayload, ValidationResult } from './contact.types.ts'
+
+// Validation shared by the browser (instant feedback) and the server (the
+// check that actually protects /api/contact, since the browser can be bypassed).
+// This folder is compiled for both, so it must never import from src/ or server/.
+
+// Maximum lengths. The form also uses them as the inputs' maxLength.
+export const CONTACT_LIMITS = {
   name: 100,
   email: 254,
   subject: 150,
   message: 5000,
 } as const
-
-export type ContactPayload = {
-  name: string
-  email: string
-  subject: string
-  message: string
-  recaptchaToken: string
-}
-
-export type ContactErrors = Partial<Record<keyof ContactPayload, string>>
-
-export type ValidationResult =
-  | { ok: true; value: ContactPayload }
-  | { ok: false; errors: ContactErrors }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const LINE_BREAK = /[\r\n]/
@@ -44,24 +37,24 @@ export function validateContact(input: unknown): ValidationResult {
   const errors: ContactErrors = {}
 
   if (!value.name) errors.name = 'Name is required.'
-  else if (value.name.length > LIMITS.name)
-    errors.name = `Name must be at most ${LIMITS.name} characters.`
+  else if (value.name.length > CONTACT_LIMITS.name)
+    errors.name = `Name must be at most ${CONTACT_LIMITS.name} characters.`
 
   if (!value.email) errors.email = 'Email is required.'
-  else if (value.email.length > LIMITS.email)
-    errors.email = `Email must be at most ${LIMITS.email} characters.`
+  else if (value.email.length > CONTACT_LIMITS.email)
+    errors.email = `Email must be at most ${CONTACT_LIMITS.email} characters.`
   else if (!EMAIL_PATTERN.test(value.email))
     errors.email = 'Enter a valid email address.'
 
   if (!value.subject) errors.subject = 'Subject is required.'
-  else if (value.subject.length > LIMITS.subject)
-    errors.subject = `Subject must be at most ${LIMITS.subject} characters.`
+  else if (value.subject.length > CONTACT_LIMITS.subject)
+    errors.subject = `Subject must be at most ${CONTACT_LIMITS.subject} characters.`
   else if (LINE_BREAK.test(value.subject))
     errors.subject = 'Subject must be a single line.'
 
   if (!value.message) errors.message = 'Message is required.'
-  else if (value.message.length > LIMITS.message)
-    errors.message = `Message must be at most ${LIMITS.message} characters.`
+  else if (value.message.length > CONTACT_LIMITS.message)
+    errors.message = `Message must be at most ${CONTACT_LIMITS.message} characters.`
 
   if (!value.recaptchaToken)
     errors.recaptchaToken = 'Please complete the reCAPTCHA.'
