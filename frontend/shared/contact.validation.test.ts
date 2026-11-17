@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { LIMITS, validateContact } from './contact.ts'
+import { CONTACT_LIMITS, validateContact } from './contact.validation.ts'
 
 const valid = {
   name: 'Ada',
@@ -36,8 +36,8 @@ describe('validateContact', () => {
   it.each(['name', 'subject', 'message'] as const)(
     'accepts %s at its limit and rejects it one character over',
     (field) => {
-      expect(validateContact({ ...valid, [field]: 'a'.repeat(LIMITS[field]) }).ok).toBe(true)
-      expect(errorsFor({ ...valid, [field]: 'a'.repeat(LIMITS[field] + 1) })).toHaveProperty(field)
+      expect(validateContact({ ...valid, [field]: 'a'.repeat(CONTACT_LIMITS[field]) }).ok).toBe(true)
+      expect(errorsFor({ ...valid, [field]: 'a'.repeat(CONTACT_LIMITS[field] + 1) })).toHaveProperty(field)
     },
   )
 

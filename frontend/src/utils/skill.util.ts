@@ -1,11 +1,5 @@
-import { SKILL_CATEGORIES } from '../constants/skills.constants.ts'
-import type { Skill, SkillCategoryId } from '../types/portfolio.types.ts'
-
-export type SkillGroup = {
-  id: SkillCategoryId
-  label: string
-  skills: Skill[]
-}
+import { SKILL_CATEGORIES } from '../constants/skill.constants.ts'
+import type { Skill, SkillGroup } from '../types/skill.types.ts'
 
 // Groups skills in the fixed category order, keeping the order they arrived in
 // and leaving out categories without skills.

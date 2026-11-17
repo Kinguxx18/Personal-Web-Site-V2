@@ -3,20 +3,20 @@
 // but a page refresh (F5 or the refresh button) evaluates the module again and
 // the form starts empty. Nothing is written to sessionStorage or localStorage,
 // and the reCAPTCHA token is never part of the draft.
-export type ContactDraft = {
-  name: string
-  email: string
-  subject: string
-  message: string
-}
+//
+// Unlike the other services it makes no HTTP request: it is a tiny in-memory
+// store used only by useContactForm.
+import type { ContactFields } from '../../shared/contact.types.ts'
 
-let draft: ContactDraft = { name: '', email: '', subject: '', message: '' }
+let draft: ContactFields = { name: '', email: '', subject: '', message: '' }
 
-export function loadDraft(): ContactDraft {
+export function loadDraft(): ContactFields {
   return { ...draft }
 }
 
-export function saveDraft(next: ContactDraft): void {
+export function saveDraft(next: ContactFields): void {
+  // Copies the four fields one by one (not `{ ...next }`), so an object that
+  // carries extra keys, such as recaptchaToken, never gets them stored.
   draft = {
     name: next.name,
     email: next.email,

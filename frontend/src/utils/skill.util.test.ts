@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Skill } from '../types/portfolio.types.ts'
+import type { Skill } from '../types/skill.types.ts'
 import { getSkillMonogram, groupSkillsByCategory } from './skill.util.ts'
 
 const skill = (id: string, category: Skill['category']): Skill => ({

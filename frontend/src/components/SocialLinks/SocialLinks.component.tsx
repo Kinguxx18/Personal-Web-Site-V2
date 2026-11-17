@@ -1,4 +1,4 @@
-import type { SocialLink, SocialLinkId } from '../../utils/contact.util.ts'
+import type { SocialLink, SocialLinkId } from '../../types/profile.types.ts'
 import styles from './SocialLinks.module.css'
 
 // Own SVG logos, so the links do not depend on an icon library for brand
