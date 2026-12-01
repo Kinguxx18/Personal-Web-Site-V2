@@ -3,10 +3,6 @@ Personal Web Site
 by Kinguxx
 
 Frontend
-<img width="1162" height="851" alt="image" src="https://github.com/user-attachments/assets/6852e5b3-c21b-4d81-9980-bc33ab5f3f97" />
-<img width="1117" height="888" alt="image" src="https://github.com/user-attachments/assets/3969f5a3-c933-46c3-9ef3-729025155fae" />
-
-
 -React(Component, Funtionalis, API Petions...)
 -ReCatcha for: No Bots jajaja, simple tool: Configurated by API_Key
 -Resent for: fast email to me, implement with API Key of gmail by google, simple and great tool, 
