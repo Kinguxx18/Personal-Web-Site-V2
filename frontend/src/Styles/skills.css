@@ -134,8 +134,14 @@
   }
 
   .skill-category__name {
-    min-width: 0;
     overflow-wrap: break-word;
     hyphens: auto;
+  }
+}
+
+/* Very narrow phones: one skill per row, so long names are not cut. */
+@media (max-width: 22rem) {
+  .skill-category__item {
+    flex-basis: 100%;
   }
 }
