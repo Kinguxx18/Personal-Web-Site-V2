@@ -47,11 +47,25 @@ src/
   services/             Talk to the outside world (GraphQL, /api/contact)
   hooks/                React state and data loading
   utils/                Pure functions (no React, no requests)
-  components/           Reusable UI, one folder each (component + CSS module)
+  components/           Reusable UI, one folder each
   pages/                One folder per route
   layout/               MainLayout: navbar, <Outlet>, footer
   routes/               Paths and router
+  Styles/               All the CSS (see below)
 ```
+
+### Styles
+
+`main.tsx` imports only `src/Styles/index.css`, which imports the rest:
+
+- `variables.css`: colors, typography, spacing, radii and shadow.
+- `reset.css` and `global.css`: base rules and shared classes (`.container`,
+  `.card`, `.button`, `.error-text`).
+- One file per section: `layout`, `navbar`, `footer`, `headings`, `about`,
+  `traits`, `skills`, `contact`, `social-links` and `status-message`.
+
+Classes are global, so each one starts with its block name:
+`.navbar__link`, and `.navbar__link--active` for a variant.
 
 ### Where a type goes
 
@@ -66,8 +80,8 @@ they live in their service, not in `types/`.
 
 Files are named `<domain>.<role>.ts`, with the domain in singular:
 `skill.service.ts`, `skill.util.ts`, `skill.types.ts`, `skill.constants.ts`.
-Components and pages are `Name.component.tsx` with a `Name.module.css`. Tests
-sit next to the file they test (`*.test.ts`).
+Components and pages are `Name.component.tsx`. Tests sit next to the file they
+test (`*.test.ts`).
 
 "Contact" means two different things, kept apart by name:
 
@@ -166,4 +180,3 @@ Rules that keep it safe:
 
 `/api/contact` only exists inside the Vite dev server. `npm run build` produces
 static files with no API, so production needs the handler deployed on its own.
-See `../DEPLOYMENT.md`.
