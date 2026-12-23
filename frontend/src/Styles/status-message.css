@@ -1,4 +1,4 @@
-.status {
+.status-message {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -11,11 +11,11 @@
   background: var(--color-surface);
 }
 
-.error {
+.status-message--error {
   border-style: solid;
   border-color: var(--color-error);
 }
 
-.error p {
+.status-message--error p {
   color: var(--color-error);
 }

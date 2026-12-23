@@ -1,0 +1,114 @@
+.contact-card {
+  max-width: 48rem;
+  padding: clamp(var(--space-5), 4vw, var(--space-6));
+}
+
+/* Leaves the 304px reCAPTCHA widget room on phones. */
+@media (max-width: 30rem) {
+  .contact-card {
+    padding: var(--space-4);
+  }
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.contact-form__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+/* The Google widget is a fixed 304x78px iframe. The container grows with it
+   (no overflow rule, so no inner scrollbar); the minimum height avoids a jump
+   while the widget loads. */
+.contact-form__recaptcha {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 4.875rem;
+  padding-block: var(--space-1);
+}
+
+/* Below ~360px the card is narrower than 304px: scale the widget down from its
+   left edge instead of clipping it. */
+@media (max-width: 22.5rem) {
+  .contact-form__recaptcha > div:first-child {
+    transform: scale(0.82);
+    transform-origin: left top;
+    margin-bottom: -0.875rem;
+  }
+}
+
+.contact-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+.contact-form__status {
+  min-height: 1.5rem;
+  color: var(--color-text);
+}
+
+.contact-form__status--error {
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+}
+
+.contact-form__status--success {
+  color: var(--color-success);
+}
+
+@media (min-width: 40rem) {
+  .contact-form__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.form-field__label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.form-field__control {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-3) var(--space-4);
+
+  border: 0.0625rem solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  background: var(--color-surface-strong);
+  transition: border-color 0.15s ease;
+}
+
+.form-field__control:hover {
+  border-color: var(--color-border-hover);
+}
+
+.form-field__control:focus-visible {
+  outline-offset: 0;
+  border-color: var(--color-accent);
+}
+
+.form-field__control[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+textarea.form-field__control {
+  min-height: 10rem;
+  resize: vertical;
+}

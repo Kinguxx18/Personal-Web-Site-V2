@@ -1,6 +1,5 @@
 import { NavLink } from 'react-router-dom'
 import { PATHS } from '../../routes/paths'
-import styles from './Navbar.module.css'
 
 const LINKS = [
   { to: PATHS.about, label: 'About' },
@@ -10,21 +9,21 @@ const LINKS = [
 
 function Navbar() {
   return (
-    <header className={styles.header}>
-      <div className={`container ${styles.navbar}`}>
-        <NavLink to={PATHS.about} className={styles.logo}>
+    <header className="navbar">
+      <div className="container navbar__inner">
+        <NavLink to={PATHS.about} className="navbar__logo">
           KINGUXX
         </NavLink>
 
         <nav aria-label="Main">
-          <ul className={styles.links}>
+          <ul className="navbar__links">
             {LINKS.map(({ to, label }) => (
               <li key={to}>
                 <NavLink
                   to={to}
                   end
                   className={({ isActive }) =>
-                    isActive ? `${styles.link} ${styles.linkActive}` : styles.link
+                    isActive ? 'navbar__link navbar__link--active' : 'navbar__link'
                   }
                 >
                   {label}

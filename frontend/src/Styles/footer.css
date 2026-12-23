@@ -3,7 +3,7 @@
   background: var(--color-surface-strong);
 }
 
-.inner {
+.footer__inner {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -12,19 +12,19 @@
   padding-block: var(--space-3);
 }
 
-.copyright {
+.footer__copyright {
   margin-left: auto;
   font-size: var(--font-size-sm);
   color: var(--color-text-subtle);
 }
 
 @media (max-width: 40rem) {
-  .inner {
+  .footer__inner {
     flex-direction: column;
     padding-block: var(--space-3) var(--space-4);
   }
 
-  .copyright {
+  .footer__copyright {
     margin-left: 0;
   }
 }

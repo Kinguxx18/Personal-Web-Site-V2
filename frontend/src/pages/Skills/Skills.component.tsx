@@ -4,7 +4,6 @@ import StatusMessage from '../../components/StatusMessage/StatusMessage.componen
 import { useAsyncData } from '../../hooks/useAsyncData.hook.ts'
 import { fetchSkills } from '../../services/skill.service.ts'
 import { groupSkillsByCategory } from '../../utils/skill.util.ts'
-import styles from './Skills.module.css'
 
 function Skills() {
   const skills = useAsyncData(fetchSkills)
@@ -25,7 +24,7 @@ function Skills() {
         (skills.data.length === 0 ? (
           <StatusMessage kind="empty">No skills have been added yet.</StatusMessage>
         ) : (
-          <div className={styles.categories}>
+          <div className="skills">
             {groupSkillsByCategory(skills.data).map((group) => (
               <SkillCategory key={group.id} group={group} />
             ))}

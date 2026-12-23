@@ -1,10 +1,10 @@
-.list {
+.social-links {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-5);
 }
 
-.link {
+.social-links__link {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -15,17 +15,17 @@
   transition: color 0.15s ease;
 }
 
-.link:hover {
+.social-links__link:hover {
   color: var(--color-secondary);
   text-decoration: underline;
   text-underline-offset: 0.25rem;
 }
 
-.link:hover .icon {
+.social-links__link:hover .social-links__icon {
   fill: var(--color-secondary);
 }
 
-.icon {
+.social-links__icon {
   width: 1.25rem;
   height: 1.25rem;
   fill: var(--color-secondary);

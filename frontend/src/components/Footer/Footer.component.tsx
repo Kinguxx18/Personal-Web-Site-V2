@@ -1,7 +1,6 @@
 import type { ContactDetails } from '../../types/profile.types.ts'
 import { getSocialLinks } from '../../utils/socialLinks.util.ts'
 import SocialLinks from '../SocialLinks/SocialLinks.component'
-import styles from './Footer.module.css'
 
 type FooterProps = {
   name?: string
@@ -13,14 +12,14 @@ function Footer({ name, contact }: FooterProps) {
   const year = new Date().getFullYear()
 
   return (
-    <footer className={styles.footer}>
-      <div className={`container ${styles.inner}`}>
+    <footer className="footer">
+      <div className="container footer__inner">
         {links.length > 0 && (
           <nav aria-label="Social links">
             <SocialLinks links={links} />
           </nav>
         )}
-        <p className={styles.copyright}>
+        <p className="footer__copyright">
           © {name ? `${name} ` : ''}
           {year}
         </p>

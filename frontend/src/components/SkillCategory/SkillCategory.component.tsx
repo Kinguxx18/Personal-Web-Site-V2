@@ -1,6 +1,5 @@
 import type { SkillGroup } from '../../types/skill.types.ts'
 import SkillLogo from '../SkillLogo/SkillLogo.component'
-import styles from './SkillCategory.module.css'
 
 type SkillCategoryProps = {
   group: SkillGroup
@@ -11,21 +10,21 @@ function SkillCategory({ group }: SkillCategoryProps) {
   const count = group.skills.length
 
   return (
-    <section className={styles.category} data-category={group.id} aria-labelledby={headingId}>
-      <header className={styles.header}>
-        <h2 id={headingId} className={styles.title}>
+    <section className="card skill-category" data-category={group.id} aria-labelledby={headingId}>
+      <header className="skill-category__header">
+        <h2 id={headingId} className="skill-category__title">
           {group.label}
         </h2>
-        <span className={styles.count}>
+        <span className="skill-category__count">
           {count} {count === 1 ? 'skill' : 'skills'}
         </span>
       </header>
 
-      <ul className={styles.list}>
+      <ul className="skill-category__list">
         {group.skills.map((skill) => (
-          <li key={skill.id} className={styles.item}>
+          <li key={skill.id} className="skill-category__item">
             <SkillLogo name={skill.name} iconSlug={skill.iconSlug} />
-            <span className={styles.name}>{skill.name}</span>
+            <span className="skill-category__name">{skill.name}</span>
           </li>
         ))}
       </ul>

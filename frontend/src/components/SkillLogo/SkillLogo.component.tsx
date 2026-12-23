@@ -1,6 +1,5 @@
 import { SKILL_ICONS } from '../../constants/skillIcons.constants.ts'
 import { getSkillMonogram } from '../../utils/skill.util.ts'
-import styles from './SkillLogo.module.css'
 
 type SkillLogoProps = {
   name: string
@@ -17,7 +16,7 @@ function SkillLogo({ name, iconSlug }: SkillLogoProps) {
     const monogram = getSkillMonogram(name)
     return (
       <span
-        className={`${styles.tile} ${styles.monogram} ${monogram.length > 2 ? styles.monogramLong : ''}`}
+        className={`skill-logo skill-logo--monogram ${monogram.length > 2 ? 'skill-logo--monogram-long' : ''}`}
         aria-hidden="true"
       >
         {monogram}
@@ -26,8 +25,8 @@ function SkillLogo({ name, iconSlug }: SkillLogoProps) {
   }
 
   return (
-    <span className={styles.tile} aria-hidden="true">
-      <svg className={styles.icon} viewBox="0 0 24 24" focusable="false">
+    <span className="skill-logo" aria-hidden="true">
+      <svg className="skill-logo__icon" viewBox="0 0 24 24" focusable="false">
         <path d={icon.path} fill={`#${icon.hex}`} />
       </svg>
     </span>

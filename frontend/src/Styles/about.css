@@ -1,4 +1,4 @@
-.page {
+.about {
   display: flex;
   flex-direction: column;
   gap: var(--space-7);
@@ -6,21 +6,17 @@
 
 .hero {
   padding: clamp(var(--space-5), 5vw, var(--space-7));
-
-  border: 0.0625rem solid var(--color-border);
   border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
 }
 
-.name {
+.hero__name {
   font-size: var(--font-size-2xl);
   line-height: 1.1;
   letter-spacing: -0.01em;
   color: var(--color-text);
 }
 
-.role {
+.hero__role {
   margin-top: var(--space-2);
 
   font-size: var(--font-size-base);
@@ -30,30 +26,24 @@
   color: var(--color-accent);
 }
 
-.bio {
+.hero__bio {
   max-width: 44rem;
   margin-top: var(--space-6);
   padding-top: var(--space-5);
   border-top: 0.0625rem solid var(--color-border);
 }
 
-.bio p {
+.hero__bio p {
   font-size: var(--font-size-lg);
   line-height: 1.7;
   color: var(--color-text-muted);
 }
 
-.bio p + p {
+.hero__bio p + p {
   margin-top: var(--space-4);
 }
 
-.bio .empty {
+.hero__bio .hero__empty {
   font-size: var(--font-size-base);
   color: var(--color-text-subtle);
-}
-
-.traits {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: var(--space-4);
 }

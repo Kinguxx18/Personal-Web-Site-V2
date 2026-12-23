@@ -1,4 +1,24 @@
-.heading {
+.page-header {
+  margin-bottom: var(--space-6);
+}
+
+.page-header__title {
+  font-size: var(--font-size-2xl);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+.page-header__intro {
+  max-width: 42rem;
+  margin-top: var(--space-3);
+
+  font-size: var(--font-size-lg);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.section-heading {
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -12,7 +32,7 @@
 }
 
 /* Short accent line before the heading text. */
-.heading::before {
+.section-heading::before {
   content: '';
   width: 1.5rem;
   height: 0.1875rem;

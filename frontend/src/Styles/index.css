@@ -1,0 +1,14 @@
+/* Entry point: only imports. Base files first, then one file per section. */
+@import './variables.css';
+@import './reset.css';
+@import './global.css';
+@import './layout.css';
+@import './navbar.css';
+@import './footer.css';
+@import './headings.css';
+@import './about.css';
+@import './traits.css';
+@import './skills.css';
+@import './contact.css';
+@import './social-links.css';
+@import './status-message.css';
