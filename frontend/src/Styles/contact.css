@@ -43,6 +43,14 @@
   }
 }
 
+/* Foldable phones (280px). */
+@media (max-width: 18.75rem) {
+  .contact-form__recaptcha > div:first-child {
+    transform: scale(0.65);
+    margin-bottom: -1.75rem;
+  }
+}
+
 .contact-form__actions {
   display: flex;
   flex-wrap: wrap;
