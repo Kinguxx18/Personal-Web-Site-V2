@@ -6,7 +6,8 @@
     "dev": "keystone dev",
     "start": "keystone start",
     "build": "keystone build",
-    "seed": "esbuild seed.ts --bundle --platform=node --packages=external --outfile=.keystone/seed.js --log-level=warning && node .keystone/seed.js"
+    "seed": "esbuild seed.ts --bundle --platform=node --packages=external --outfile=.keystone/seed.js --log-level=warning && node .keystone/seed.js",
+    "reset-admin": "esbuild reset-admin.ts --bundle --platform=node --packages=external --outfile=.keystone/reset-admin.js --log-level=warning && node .keystone/reset-admin.js"
   },
   "dependencies": {
     "@keystone-6/auth": "^10.0.2",
