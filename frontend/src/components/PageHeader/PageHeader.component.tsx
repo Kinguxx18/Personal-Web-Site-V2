@@ -1,4 +1,3 @@
-import styles from './PageHeader.module.css'
 
 type PageHeaderProps = {
   title: string
@@ -8,9 +7,9 @@ type PageHeaderProps = {
 // The page's <h1> and an optional short introduction.
 function PageHeader({ title, intro }: PageHeaderProps) {
   return (
-    <header className={styles.header}>
-      <h1 className={styles.title}>{title}</h1>
-      {intro && <p className={styles.intro}>{intro}</p>}
+    <header className="page-header">
+      <h1 className="page-header__title">{title}</h1>
+      {intro && <p className="page-header__intro">{intro}</p>}
     </header>
   )
 }

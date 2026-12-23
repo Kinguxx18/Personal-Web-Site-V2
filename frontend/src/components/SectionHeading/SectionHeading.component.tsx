@@ -1,4 +1,3 @@
-import styles from './SectionHeading.module.css'
 
 type SectionHeadingProps = {
   id: string
@@ -7,7 +6,7 @@ type SectionHeadingProps = {
 
 function SectionHeading({ id, children }: SectionHeadingProps) {
   return (
-    <h2 id={id} className={styles.heading}>
+    <h2 id={id} className="section-heading">
       {children}
     </h2>
   )

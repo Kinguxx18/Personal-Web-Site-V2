@@ -29,7 +29,7 @@ body {
   margin-inline: auto;
 }
 
-.visuallyHidden {
+.visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -39,6 +39,22 @@ body {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Shared surface for the hero, traits, skill categories and contact form. */
+.card {
+  padding: var(--space-5);
+
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* Shared by the form fields and the contact form messages. */
+.error-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
 }
 
 /* Shared button styles (used by the contact form and retry buttons). */
@@ -67,14 +83,14 @@ body {
   cursor: not-allowed;
 }
 
-.buttonSecondary {
+.button--secondary {
   color: var(--color-text);
   background: transparent;
   border: 0.0625rem solid var(--color-border-strong);
 }
 
-.buttonSecondary:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.08);
+.button--secondary:hover:not(:disabled) {
+  background: var(--color-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {

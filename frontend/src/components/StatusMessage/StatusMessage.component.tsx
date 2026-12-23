@@ -1,4 +1,3 @@
-import styles from './StatusMessage.module.css'
 
 type StatusMessageProps = {
   kind: 'loading' | 'error' | 'empty'
@@ -9,10 +8,10 @@ type StatusMessageProps = {
 // Loading, error and empty states for content that comes from Keystone.
 function StatusMessage({ kind, children, onRetry }: StatusMessageProps) {
   return (
-    <div className={`${styles.status} ${kind === 'error' ? styles.error : ''}`}>
+    <div className={`status-message ${kind === 'error' ? 'status-message--error' : ''}`}>
       <p role={kind === 'error' ? 'alert' : 'status'}>{children}</p>
       {kind === 'error' && onRetry && (
-        <button type="button" className="button buttonSecondary" onClick={onRetry}>
+        <button type="button" className="button button--secondary" onClick={onRetry}>
           Try again
         </button>
       )}

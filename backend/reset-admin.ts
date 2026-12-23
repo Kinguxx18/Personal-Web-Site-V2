@@ -4,7 +4,8 @@ import config from './keystone'
 import * as PrismaModule from './generated/prisma/client'
 
 async function main() {
-  const context = getContext(config, PrismaModule)
+  // sudo: the User list only allows signed-in admins, and this runs from the terminal.
+  const context = getContext(config, PrismaModule).sudo()
 
   const email = 'jeramy9876@gmail.com'
   const newPassword = process.env.RESET_ADMIN_PASSWORD

@@ -4,7 +4,6 @@ import { CONTACT_LIMITS } from '../../../shared/contact.validation.ts'
 import { RECAPTCHA_SITE_KEY } from '../../config/env.config.ts'
 import { useContactForm } from '../../hooks/useContactForm.hook.ts'
 import FormField from '../FormField/FormField.component'
-import styles from './ContactForm.module.css'
 
 // reCAPTCHA v2 flow, step 1 (browser): the widget shows the checkbox and, once
 // the visitor solves it, hands us a one-time token. The site key is public
@@ -24,8 +23,8 @@ function ContactForm() {
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit} noValidate>
-      <div className={styles.row}>
+    <form className="contact-form" onSubmit={handleSubmit} noValidate>
+      <div className="contact-form__row">
         <FormField
           id="contact-name"
           label="Name"
@@ -65,7 +64,7 @@ function ContactForm() {
       />
 
       {RECAPTCHA_SITE_KEY ? (
-        <div className={styles.recaptcha}>
+        <div className="contact-form__recaptcha">
           <ReCAPTCHA
             ref={recaptchaRef}
             sitekey={RECAPTCHA_SITE_KEY}
@@ -76,24 +75,24 @@ function ContactForm() {
             onExpired={() => setToken('')}
           />
           {errors.recaptchaToken && (
-            <p className={styles.error} role="alert">
+            <p className="error-text" role="alert">
               {errors.recaptchaToken}
             </p>
           )}
         </div>
       ) : (
-        <p className={styles.error} role="alert">
+        <p className="error-text" role="alert">
           reCAPTCHA is not configured.
         </p>
       )}
 
-      <div className={styles.actions}>
+      <div className="contact-form__actions">
         <button className="button" type="submit" disabled={status === 'sending'}>
           {status === 'sending' ? 'Sending…' : 'Send message'}
         </button>
 
         <p
-          className={`${styles.status} ${status === 'error' ? styles.error : ''} ${status === 'sent' ? styles.success : ''}`}
+          className={`contact-form__status ${status === 'error' ? 'contact-form__status--error' : ''} ${status === 'sent' ? 'contact-form__status--success' : ''}`}
           role="status"
           aria-live="polite"
         >

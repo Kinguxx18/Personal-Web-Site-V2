@@ -1,4 +1,3 @@
-import styles from './FormField.module.css'
 
 type FormFieldProps = {
   id: string
@@ -29,15 +28,15 @@ function FormField({
     value,
     maxLength,
     autoComplete,
-    className: styles.control,
+    className: 'form-field__control',
     'aria-required': true,
     'aria-invalid': error ? true : undefined,
     'aria-describedby': error ? errorId : undefined,
   }
 
   return (
-    <div className={styles.field}>
-      <label className={styles.label} htmlFor={id}>
+    <div className="form-field">
+      <label className="form-field__label" htmlFor={id}>
         {label}
       </label>
 
@@ -48,7 +47,7 @@ function FormField({
       )}
 
       {error && (
-        <p id={errorId} className={styles.error} role="alert">
+        <p id={errorId} className="error-text" role="alert">
           {error}
         </p>
       )}

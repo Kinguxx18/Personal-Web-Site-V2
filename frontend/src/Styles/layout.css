@@ -4,16 +4,16 @@
   min-height: 100vh;
 }
 
-.main {
+.layout__main {
   flex: 1;
   padding-block: var(--space-6) var(--space-7);
 }
 
-.main:focus {
+.layout__main:focus {
   outline: none;
 }
 
-.skipLink {
+.skip-link {
   position: absolute;
   top: var(--space-2);
   left: var(--space-2);
@@ -28,6 +28,6 @@
   transform: translateY(-200%);
 }
 
-.skipLink:focus {
+.skip-link:focus {
   transform: none;
 }
